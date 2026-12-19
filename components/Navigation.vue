@@ -75,10 +75,6 @@
 
 <script>
 // import { mapGetters } from 'vuex'
-// 🛠 Utils
-import { fromInputData } from "@/assets/utils/fromInputData.js";
-
-// const queries = ["orderby=title", "order=asc", "per_page=18", "_embed"];
 // Icon logic
 import IconBase from "@/components/IconBase.vue";
 import IconInfo from "@/components/icons/IconInfo.vue";
@@ -119,15 +115,6 @@ export default {
     searchSubmit: function(event) {
       // console.warn(this.$refs.search);
       this.$refs.search.blur();
-      this.$store.commit({
-        type: "items/resetSearch",
-        itemType: this.$route.params.type
-      });
-      // 📲 Route to _type search page
-      // this.$router.push({
-      //   path: `/setup/${this.$route.params.type}/search`,
-      //   query: { q: this.searchField }
-      // });
       this.$router.push({
         path: `/setup/${this.$route.params.type}/search`,
         query: { q: this.searchField }

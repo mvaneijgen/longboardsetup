@@ -14,93 +14,39 @@
 
 <script>
 import { mapGetters } from "vuex";
-// 🛠 Utils
-import { fromInputData } from "@/assets/utils/fromInputData.js";
-
+import { products, asSetupItem } from "@/assets/catalog";
 import ItemSetup from "@/components/setup/ItemSetup.vue";
 import ItemAdd from "@/components/setup/ItemAdd.vue";
-// const queries = ["orderby=title", "order=asc", "per_page=1", "_embed"];
 
 export default {
   name: "SetupUI",
-  data() {
-    return {
-      queries: this.$route.query,
-      notificationTrigger: false
-    };
-  },
-  components: {
-    ItemSetup,
-    ItemAdd
-  },
+  components: { ItemSetup, ItemAdd },
   computed: {
     ...mapGetters({
       getSetupCurrent: "setup/getSetupCurrent",
       getSetupNotEdited: "setup/getSetupNotEdited",
-      getShareURL: "setup/getShareURL",
-      getIfCustomItem: "setup/getIfCustomItem"
-    })
+      getIfCustomItem: "setup/getIfCustomItem",
+    }),
   },
-  methods: {
-    apiCallItems: function(item) {
-      this.$axios
-        .get(
-          `wp/v2/${item}?per_page=1&slug=${this.queries[item]}&page=1&_embed`
-        )
-        .then(response => {
-          // Push the data to the store
-          this.$store.commit(
-            "setup/setupAdd",
-            response.data.map(fromInputData)[0]
-          );
-          // ! update the the URL after each API call to fix none after load
-          this.$router.push({
-            query: this.getShareURL
-          });
+  mounted() {
+    if (!this.getSetupNotEdited) return;
+    const query = this.$route.query;
+    for (const [type, value] of Object.entries(query)) {
+      if (!value || typeof value !== "string") continue;
+      if (type === "name") {
+        this.$store.commit("name/setName", value);
+      } else if (/^custom[0-9]*$/.test(type)) {
+        const [custom, title, location] = value.split("~");
+        if (!title) continue;
+        this.$store.commit("setup/setupAdd", {
+          view: "simple", id: type, type, custom, title, location, slug: value,
         });
-    },
-    setCustom: function(item) {
-      const itemData = this.queries[item].split("~");
-      const itemObj = {
-        view: "simple",
-        type: item,
-        id: item,
-        custom: itemData[0],
-        title: itemData[1],
-        slug: `${itemData[0]}~${itemData[1]}~${itemData[2]}`,
-        location: itemData[2]
-      };
-      this.$store.commit("setup/setupAdd", itemObj);
-    },
-    setName: function(name) {
-      this.$store.commit("name/setName", this.queries[name]);
-    },
-    fetchItems: function() {
-      // Check if the user 👩‍💻 is not editing the setup 🧰
-      // console.warn(!this.getSetupEdited);
-      if (this.getSetupNotEdited) {
-        const apiCall = ["decks", "wheels", "trucks"];
-        // Get all the queries from the URL
-        Object.keys(this.queries).forEach(item => {
-          // Check if the value of the key is not 'none'
-          if (this.queries[item] !== "none") {
-            if (apiCall.includes(item)) {
-              this.apiCallItems(item);
-            }
-            if (item === "name") {
-              this.setName(item);
-            }
-            if (item.replace(/\d+/g, "") === "custom") {
-              this.setCustom(item);
-            }
-          }
-        });
+      } else {
+        const product = products(type).find(p => p.slug === value);
+        if (product) this.$store.commit("setup/setupAdd", asSetupItem(type, product));
       }
     }
   },
-  mounted() {
-    this.fetchItems();
-  }
 };
 </script>
 <style lang="scss" scoped>

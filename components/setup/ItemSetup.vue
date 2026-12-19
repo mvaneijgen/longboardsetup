@@ -22,10 +22,10 @@
         <div v-if="item.view === 'advanced'">
           <h6>{{item.type.replace('decks','deck')}}</h6>
         </div>
-        <h3 class="item-title" v-html="item.title"></h3>
+        <h3 class="item-title">{{ item.title }}</h3>
         <div v-if="item.view === 'advanced'">
           <a :href="'http://www.google.com/search?q=' + item.title.replace(/ /g,'+')">Search online</a>
-          <a :href="`//api.longboardsetup.com/${item.type}/${item.slug}`" target="_blank" class="report">Fix item?</a>
+          <a @click.stop :href="'mailto:' + $store.state.default.me.email + '?subject=' + encodeURIComponent('Longboard Setup correction: ' + item.type + '/' + item.slug)" class="report">Fix item?</a>
         </div>
         <!-- <div v-else>
           <a href style="pointen-events: none;">Browse all products</a>
@@ -67,7 +67,9 @@ export default {
   }, // End data
   methods: {
     imageLink: function(image) {
-      return require(`~/assets/images/${image}.svg`);
+      const types = ["bearings", "brackets", "bushings", "decks", "trucks", "wheels"];
+      const icon = types.includes(image) ? image : "custom";
+      return require(`~/assets/images/${icon}.svg`);
     },
     toggleInfo: function() {
       this.showInfo = !this.showInfo;

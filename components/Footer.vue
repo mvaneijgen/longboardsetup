@@ -2,7 +2,7 @@
   <footer>
     <div class="inner">
       <div class="alloy-col">
-        <h3>What is this?</h3>
+        <h3>Longboard Setup {{ version }}</h3>
         <!-- <h5 v-html="this.$store.state.default.tagline"></h5> -->
         <p>PC part picker, but for longboards.</p>
 
@@ -74,6 +74,7 @@ export default {
   data() {
     return {
       title: "Footer",
+      version: process.env.toolVersion,
       todos: this.$store.state.default.todos,
       banana: true
     };

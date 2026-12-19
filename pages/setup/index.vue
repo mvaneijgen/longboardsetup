@@ -31,10 +31,10 @@ export default {
     })
   },
   mounted() {
-    this.$router.push({
-      query: this.getShareURL
-    });
+    const target = { path: this.$route.path, query: this.getShareURL };
+    if (this.$router.resolve(target).route.fullPath !== this.$route.fullPath) {
+      this.$router.replace(target);
+    }
   }
 };
 </script>
-

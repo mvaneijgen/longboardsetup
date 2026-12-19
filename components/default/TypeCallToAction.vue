@@ -3,10 +3,9 @@
     <div id="banaan"></div>
     <div class="inner">
       <h3>Are you missing products?</h3>
-      <p>We've gathered 2000+ products, but there are so much more items that we ware still missing.</p>
-      <p>If you're missing a item you want to use in your setup, please submit it. We'll review it and it will be on the website within hours.</p>
-      <p>Even by submitting just one item, you'll be helping greatly! But for the brave we can also run an import if you have many products to submit at, follow the link below</p>
-      <nuxt-link to="/submit" class="btn">Upload products</nuxt-link>
+      <p>Can't find your part? Add a custom item to your setup or suggest a product by email.</p>
+      <nuxt-link to="/setup/custom" class="btn">Add custom item</nuxt-link>
+      <nuxt-link to="/submit" class="btn btn--alt">Suggest a product</nuxt-link>
     </div>
   </div>
 </template>

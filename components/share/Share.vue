@@ -28,7 +28,7 @@
 
             <span class="location" v-if="item.location && item.location !== '' && item.location !== 'undefined'">| {{ item.location }}</span>
           </span>
-          <span v-html="item.title"></span>
+          <span>{{ item.title }}</span>
         </li>
       </ul>
       <input type="text" :value="fullURL" ref="fullURLstring">

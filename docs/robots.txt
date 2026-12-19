@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://longboardsetup.mvaneijgen.nl/sitemap.xml

@@ -2,16 +2,16 @@
   <div class="alloy-items alloy-cards" :data-type="item.type" :data-view="item.view" :data-item-id="item.id" :data-info="showInfo">
     <div class="inner" @click="itemEdit">
       <img v-if="item.view != 'simple'" :src="item.image" :alt="item.title">
-      <img v-else src="http://alloy.work/codepen/QBOyJj/custom.jpg" :alt="item.title">
+      <img v-else src="/image-not-found.jpg" :alt="item.title">
       <div class="alloy-content">
         <div class="alloy-meta">
           <p>
             <strong>{{ item.custom }}</strong>
           </p>
         </div>
-        <h3 class="item-title" v-html="item.title"></h3>
+        <h3 class="item-title">{{ item.title }}</h3>
         <a :href="'http://www.google.com/search?q=' + item.title.replace(/ /g,'+')">Search online</a>
-        <a :href="`//api.longboardsetup.com/${item.type}/${item.slug}`" target="_blank" class="report">Fix item?</a>
+        <a @click.stop :href="'mailto:' + $store.state.default.me.email + '?subject=' + encodeURIComponent('Longboard Setup correction: ' + item.type + '/' + item.slug)" class="report">Fix item?</a>
       </div>
     </div>
     <!-- <button v-if="item.view != 'simple'" @click="toggleInfo" class="btn btn--small btn--subtle">

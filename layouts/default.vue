@@ -9,11 +9,15 @@
   </div>
 </template>
 <script>
+import metadata from "@/assets/utils/metadata";
 import Header from "@/components/Header.vue";
 import NotificationsContainer from "@/components/default/NotificationsContainer.vue";
 import Navigation from "@/components/Navigation.vue";
 
 export default {
+  head() {
+    return metadata(this.$route);
+  },
   components: {
     Header,
     NotificationsContainer,

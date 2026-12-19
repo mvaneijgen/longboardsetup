@@ -1,8 +1,7 @@
 export const state = () => ({
-  title: "longboard setup.com",
+  title: "Longboard Setup",
   tagline: "Build & share your (dream) setup!",
-  url: "https://longboardsetup.com",
-  api: "https://api.longboardsetup.com",
+  url: "https://longboardsetup.mvaneijgen.nl",
   description:
     "I am a graphic designer from The Netherlands, working for myself since 2009 and recently under the name Studio Alloy which is a collective of creative designers and developers.",
   //------------------------------------------------------//
@@ -43,13 +42,6 @@ export const state = () => ({
       image: "vue.png",
     },
     {
-      title: "Wordpress",
-      about:
-        "And then in particular, the Wordpress Rest API. This hosts all this app its data.",
-      url: "https://wordpress.org",
-      image: "wordpress.png",
-    },
-    {
       title: "Greensock",
       about: "For all these awesome SVG animations.",
       url: "https://greensock.com",
@@ -83,8 +75,8 @@ export const state = () => ({
     {
       title: "Are there any products you’re missing?",
       description:
-        "Help the community by uploading missing items to fill up the database.",
-      cta: "Upload your own",
+        "Send a product link to suggest an addition to the catalog.",
+      cta: "Suggest a product",
       type: "cta--alt",
       url: "/submit",
     },
