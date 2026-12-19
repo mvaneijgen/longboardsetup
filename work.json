@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://longboardsetup.mvaneijgen.nl/#app",
+  "name": "Longboard Setup",
+  "url": "https://longboardsetup.mvaneijgen.nl/",
+  "description": "Build a longboard setup from decks, trucks and wheels and share it with another rider.",
+  "image": "https://longboardsetup.mvaneijgen.nl/social.jpg",
+  "inLanguage": "en",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "author": {
+    "@type": "Person",
+    "name": "Mitchel van Eijgen",
+    "url": "https://mvaneijgen.nl/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://mvaneijgen.nl/work/"
+  }
+}

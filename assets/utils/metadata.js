@@ -1,3 +1,5 @@
+import work from "../../work.json";
+
 const origin = "https://longboardsetup.mvaneijgen.nl";
 const site = "Longboard Setup";
 const image = origin + "/social.jpg";
@@ -30,6 +32,7 @@ export default function metadata(route) {
   const twitter = { card: "summary_large_image", title, description, image, "image:alt": alt };
   return {
     title,
+    script: canonical === "/" ? [{ type: "application/ld+json", json: work }] : [],
     meta: [
       { name: "description", content: description },
       { name: "robots", content: pages[path] ? "max-image-preview:large" : "noindex,follow" },
