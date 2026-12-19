@@ -12,9 +12,10 @@
 
     <h5 class="alloy-title">{{ notification.title }}</h5>
     <p>
-      <nuxt-link v-if="notification.link" :to="notification.link">{{ notification.content }}</nuxt-link>
-      <template v-else>{{ notification.content }}</template>
-      <nuxt-link v-if="notification.link" :to="notification.link" class="read-more">Read more</nuxt-link>
+      {{ notification.content }}
+      <nuxt-link v-if="notification.link" :to="notification.link" class="read-more">
+        {{ notification.linkLabel || notification.title }}
+      </nuxt-link>
     </p>
   </div>
 </template>

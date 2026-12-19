@@ -39,7 +39,8 @@ export default {
           "We use functional cookies and track page views using Google Analytics & Hotjar. All data is anonymized and is not kept longer than necessary.",
         image: "",
         type: "warning",
-        link: "/privacy",
+        link: "/privacy/",
+        linkLabel: "Privacy and cookies",
         timer: 10000,
       };
       this.$store.commit("notifications/addNotification", notification);
